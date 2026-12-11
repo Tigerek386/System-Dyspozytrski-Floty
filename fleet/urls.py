@@ -8,4 +8,5 @@ urlpatterns = [
     path("vehicles/", views.vehicles, name="vehicles"),
     path("drivers/", views.drivers, name="drivers"),
     path("orders/", views.orders, name="orders"),
+    path("map/", views.map_view, name="map"),
 ]

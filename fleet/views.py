@@ -256,3 +256,15 @@ def driver_dashboard(request):
         response["HX-Title"] = "My tasks - FleetRoute"
         return response
     return render(request, "base.html", {**context, "start_url": reverse("driver_dashboard")})
+
+@login_required
+@_staff_only
+def map_view(request):
+    """Display the map tab with vehicle locations."""
+    
+
+    if _is_htmx(request):
+        response = render(request, "fleet/map.html")
+        response["HX-Title"] = "Map - FleetRoute"
+        return response
+    return render(request, "base.html", {**{"start_url": reverse("map")}})

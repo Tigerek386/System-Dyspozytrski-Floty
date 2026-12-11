@@ -1,0 +1,54 @@
+{% load static %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css"
+	integrity="sha256-WdbqLCPNz8wdI4pj0sgfro615mrVokisx2mybHOChVA=" crossorigin="anonymous">
+<script type="importmap">
+{
+	"imports": {
+		"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"
+	},
+	"integrity": {
+		"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js": "sha256-RqF/E7qF7DYVATBN4l6jjpURKgUVQGkFS9SAjMj1DD8="
+	}
+}
+</script>
+
+<h1>Map</h1>
+<div class="card">
+
+    <div id="map" style="height: 600px; width: 100%;">
+
+<script type="module">
+    import { LeafletMap, TileLayer,Marker,Icon } from 'leaflet';
+
+    const map = new LeafletMap('map')
+        .setView([52.2297, 21.0122], 13);
+
+  const ikona = new Icon({
+    iconUrl: '{% static "png/cargo-truck.png" %}',
+    iconSize: [64, 64],
+    iconAnchor: [19,45],
+    popupAnchor: [10, -40],
+});
+
+
+
+    new TileLayer(
+        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }
+    ).addTo(map);
+    new Marker([52.2297, 21.0122],{icon: ikona}).addTo(map)
+    .bindPopup('A pretty CSS popup.<br>Easily customizable.')
+    //.openPopup();
+        
+  
+
+    
+</script>
+
+
+
+    </div>
+</div>
